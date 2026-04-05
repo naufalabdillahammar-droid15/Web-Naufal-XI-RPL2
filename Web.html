@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpiderVerse Elite</title>
+
+<style>
+:root {
+  --red: #e50914;
+  --dark: #0b0b0f;
+  --glass: rgba(255,255,255,0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a0000, #000);
+  color: white;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+/* SECTION */
+section {
+  min-height: 100vh;
+  padding: 100px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HERO */
+.hero {
+  justify-content: space-between;
+}
+
+.text {
+  max-width: 500px;
+}
+
+.text h1 {
+  font-size: 50px;
+  color: var(--red);
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: var(--red);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.hero img {
+  width: 300px;
+  transition: 0.2s;
+}
+
+/* ABOUT */
+.about {
+  flex-direction: column;
+  text-align: center;
+}
+
+.about h2 {
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+/* POWERS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--glass);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* VILLAINS */
+.villains {
+  flex-direction: column;
+}
+
+.villains h2 {
+  color: var(--red);
+  margin-bottom: 30px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div><b>SPIDERVERSE</b></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#powers">Powers</a>
+    <a href="#villains">Villains</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="text">
+    <h1>Spider-Man</h1>
+    <p>Superhero dari New York dengan kekuatan laba-laba dan hati seorang pahlawan.</p>
+    <button class="btn" onclick="shootWeb()">Shoot Web 🕸️</button>
+  </div>
+  <img id="spiderman" src="https://pngimg.com/uploads/spider_man/spider_man_PNG12.png">
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h2>Siapa Spider-Man?</h2>
+  <p>
+    Spider-Man adalah identitas dari Peter Parker, seorang remaja biasa yang mendapatkan
+    kekuatan setelah digigit laba-laba radioaktif. Ia belajar bahwa kekuatan besar harus
+    digunakan untuk kebaikan.
+  </p>
+</section>
+
+<!-- POWERS -->
+<section id="powers">
+  <div class="grid">
+    <div class="card">
+      <h3>🕷️ Kekuatan Super</h3>
+      <p>Kekuatan fisik jauh di atas manusia normal.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Spider Sense</h3>
+      <p>Mendeteksi bahaya sebelum terjadi.</p>
+    </div>
+    <div class="card">
+      <h3>🕸️ Web Shooter</h3>
+      <p>Menembakkan jaring untuk bertarung dan berpindah.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VILLAINS -->
+<section id="villains" class="villains">
+  <h2>Musuh Spider-Man</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Green Goblin</h3>
+      <p>Musuh paling ikonik dan berbahaya.</p>
+    </div>
+    <div class="card">
+      <h3>Doctor Octopus</h3>
+      <p>Ilmuwan dengan tentakel mekanik.</p>
+    </div>
+    <div class="card">
+      <h3>Venom</h3>
+      <p>Makhluk symbiote yang sangat kuat.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 SpiderVerse Web
+</footer>
+
+<script>
+// PARALLAX
+const img = document.getElementById("spiderman");
+
+document.addEventListener("mousemove", (e) => {
+  let x = (window.innerWidth / 2 - e.pageX) / 30;
+  let y = (window.innerHeight / 2 - e.pageY) / 30;
+  img.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// WEB SHOOT
+function shootWeb() {
+  const web = document.createElement("div");
+  web.style.position = "absolute";
+  web.style.width = "2px";
+  web.style.height = "0";
+  web.style.background = "white";
+  web.style.left = Math.random()*window.innerWidth + "px";
+  web.style.top = "0";
+  web.style.animation = "shoot 0.4s forwards";
+
+  document.body.appendChild(web);
+
+  setTimeout(() => web.remove(), 400);
+}
+
+// ANIMATION CSS VIA JS
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes shoot {
+  to { height: 100vh; }
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
